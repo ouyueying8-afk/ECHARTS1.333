@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>KOL帖子评论议题与立场关联图</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+        #chart {
+            width: 100%;
+            height: 100%;
+            min-width: 600px;
+            min-height: 500px;
+        }
+    </style>
+</head>
+<body>
+    <div id="chart"></div>
+    <script>
+        // 初始化ECharts实例
+        var chartDom = document.getElementById('chart');
+        var myChart = echarts.init(chartDom);
+        
+        // 配置项（使用您提供的option）
+        var option = {
+          title: {
+            text: 'KOL帖子下评论的议题与立场关联',
+            left: 'center',
+            textStyle: {
+              fontSize: 18,
+              fontWeight: 'bold'
+            }
+          },
+          tooltip: {
+            trigger: 'axis',
+            axisPointer: {
+              type: 'shadow'
+            },
+            formatter: function(params) {
+              let result = params[0].name + '<br/>';
+              params.forEach(function(item) {
+                result += item.marker + item.seriesName + ': ' + item.value + '%<br/>';
+              });
+              const total = params.reduce((sum, item) => sum + item.value, 0);
+              result += '<hr style="margin:5px 0;border:none;border-top:1px solid #ccc;">';
+              result += '<strong>总计: ' + total.toFixed(1) + '%</strong>';
+              return result;
+            }
+          },
+          legend: {
+            data: ['支持', '中立', '反对'],
+            bottom: 0,
+            left: 'center'
+          },
+          grid: {
+            left: '3%',
+            right: '4%',
+            bottom: '10%',
+            top: 60,
+            containLabel: true
+          },
+          xAxis: {
+            type: 'value',
+            name: '百分比 (%)',
+            nameLocation: 'middle',
+            nameGap: 30,
+            axisLabel: {
+              formatter: '{value}%'
+            },
+            max: 100
+          },
+          yAxis: {
+            type: 'category',
+            data: [
+              '自我认同',
+              '生活选择', 
+              '经济担忧',
+              '家庭压力',
+              '情感支持',
+              '孤独焦虑',
+              '社会偏见',
+              '女性主义'
+            ]
+          },
+          series: [
+            {
+              name: '支持',
+              type: 'bar',
+              stack: 'total',
+              label: {
+                show: true,
+                position: 'insideLeft',
+                formatter: '{c}%',
+                color: '#333'
+              },
+              itemStyle: {
+                color: '#FFB6C1'
+              },
+              emphasis: {
+                focus: 'series',
+                itemStyle: {
+                  color: '#FF69B4'
+                }
+              },
+              data: [68.3, 57.6, 82.1, 42.5, 18.3, 35.7, 52.3, 65.8]
+            },
+            {
+              name: '中立',
+              type: 'bar',
+              stack: 'total',
+              label: {
+                show: true,
+                position: 'inside',
+                formatter: '{c}%',
+                color: '#333'
+              },
+              itemStyle: {
+                color: '#FFFACD'
+              },
+              emphasis: {
+                focus: 'series',
+                itemStyle: {
+                  color: '#FFD700'
+                }
+              },
+              data: [29.5, 38.2, 15.7, 31.8, 79.5, 58.2, 38.5, 29.1]
+            },
+            {
+              name: '反对',
+              type: 'bar',
+              stack: 'total',
+              label: {
+                show: true,
+                position: 'insideRight',
+                formatter: '{c}%',
+                color: '#333'
+              },
+              itemStyle: {
+                color: '#AFEEEE'
+              },
+              emphasis: {
+                focus: 'series',
+                itemStyle: {
+                  color: '#20B2AA'
+                }
+              },
+              data: [2.2, 4.2, 2.2, 25.7, 2.2, 6.1, 9.2, 5.1]
+            }
+          ]
+        };
+        
+        // 使用配置项显示图表
+        myChart.setOption(option);
+        
+        // 响应窗口大小变化
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+    </script>
+</body>
+</html>
